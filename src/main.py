@@ -58,13 +58,14 @@ async def create_book(book_request: BookRequest):
     return {"message": f"{book_to_add.title} created successfully!"}
 
 
-@app.put("/books/update_book/{book_title}")
-async def update_book(book_title: str, updated_book=Body()):
-    book_to_update = [book for book in BOOKS if book.title.casefold() == book_title.casefold()][0]
-    book_to_update.title = updated_book.get('title')
-    book_to_update.author = updated_book.get('author')
-    book_to_update.description = updated_book.get('description')
-    book_to_update.rating = updated_book.get('rating')
+@app.put("/books/update_book/{book_id}")
+async def update_book(book_id: int, book_request: BookRequest):
+    book_to_update = [book for book in BOOKS if book.id == book_id][0]
+    updated_book_body = Book(**book_request.model_dump())
+    book_to_update.title = updated_book_body.title
+    book_to_update.author = updated_book_body.author
+    book_to_update.description = updated_book_body.description
+    book_to_update.rating = updated_book_body.rating
     return {"message": f"{book_to_update.title} updated successfully!"}
 
 
