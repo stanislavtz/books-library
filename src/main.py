@@ -1,12 +1,12 @@
 from fastapi import FastAPI, Body
+from models.Book import Book, BookRequest
 
 BOOKS = [
-    {'title': 'Title One', 'author': 'Author One', 'category': 'science'},
-    {'title': 'Title Two', 'author': 'Author Two', 'category': 'science'},
-    {'title': 'Title Three', 'author': 'Author Three', 'category': 'history'},
-    {'title': 'Title Four', 'author': 'Author Four', 'category': 'math'},
-    {'title': 'Title Five', 'author': 'Author Five', 'category': 'math'},
-    {'title': 'Title Six', 'author': 'Author Two', 'category': 'math'}
+    Book(1, 'Title One', 'Author One', "Description 1", 1),
+    Book(2, 'Title Two', 'Author Two', "Description 2", 2),
+    Book(3, 'Title Three', 'Author One', "Description 3", 3),
+    Book(4, 'Title Four', 'Author Two', "Description 4", 4),
+    Book(5, 'Title Five', 'Author Three', "Description 5", 5),
 ]
 
 app = FastAPI()
@@ -52,9 +52,10 @@ async def get_book_by_author_and_category(author: str, category: str):
 
 
 @app.post("/books/create_book")
-async def create_book(new_book=Body()):
+async def create_book(book_request: BookRequest):
+    new_book = Book(**book_request.model_dump())
     BOOKS.append(new_book)
-    return {"message": f"{new_book.get('title')} created successfully!"}
+    return {"message": f"{new_book.title} created successfully!"}
 
 
 @app.put("/books/update_book/{book_title}")
