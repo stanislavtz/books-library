@@ -1,4 +1,3 @@
-from datetime import date
 from typing import Optional
 
 from pydantic import BaseModel, Field
@@ -10,7 +9,7 @@ class BookRequest(BaseModel):
     author: str = Field(min_length=3, max_length=50)
     description: str = Field(min_length=3, max_length=150)
     rating: int = Field(gt=0, lt=6)
-    published_date: int = Field(default=2026)
+    published_date: int = Field(gt=1990, lt=2050)
 
     class Config:
         schema_extra = {
