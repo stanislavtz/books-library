@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 
 class BookRequest(BaseModel):
-    id: Optional[int] = None
+    id: Optional[int] = Field(description="Book ID - not required on create", default=None)
     title: str = Field(min_length=3, max_length=50)
     author: str = Field(min_length=3, max_length=50)
     description: str = Field(min_length=3, max_length=150)
