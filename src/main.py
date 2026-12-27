@@ -34,6 +34,12 @@ async def get_books_by_author(author: str):
     return books
 
 
+@app.get("/books/published_date")
+async def get_books_by_published_date(published_date: int):
+    searched_books = [book for book in BOOKS if book.published_date == published_date]
+    return searched_books
+
+
 @app.get("/books/{book_id}")
 async def get_book_by_id(book_id: int):
     book = [book for book in BOOKS if book.id == book_id][0]
