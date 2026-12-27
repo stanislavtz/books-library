@@ -2,11 +2,11 @@ from fastapi import FastAPI, Body
 from models.Book import Book, BookRequest
 
 BOOKS = [
-    Book(1, 'Title One', 'Author One', "Description 1", 1),
-    Book(2, 'Title Two', 'Author Two', "Description 2", 2),
-    Book(3, 'Title Three', 'Author One', "Description 3", 3),
-    Book(4, 'Title Four', 'Author Two', "Description 4", 4),
-    Book(5, 'Title Five', 'Author Three', "Description 5", 5),
+    Book(1, 'Title One', 'Author One', "Description 1", 1, 2025),
+    Book(2, 'Title Two', 'Author Two', "Description 2", 2, 2026),
+    Book(3, 'Title Three', 'Author One', "Description 3", 3, 2024),
+    Book(4, 'Title Four', 'Author Two', "Description 4", 4, 2025),
+    Book(5, 'Title Five', 'Author Three', "Description 5", 5, 2024),
 ]
 
 app = FastAPI()
@@ -72,6 +72,7 @@ async def update_book(book_id: int, book_request: BookRequest):
     book_to_update.author = updated_book_body.author
     book_to_update.description = updated_book_body.description
     book_to_update.rating = updated_book_body.rating
+    book_to_update.published_date = updated_book_body.published_date
     return {"message": f"{book_to_update.title} updated successfully!"}
 
 
