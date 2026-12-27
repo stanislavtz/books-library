@@ -14,7 +14,7 @@ class BookRequest(BaseModel):
         "json_schema_extra": {
             "example": {
                 "title": "New Book",
-                "author": "Newe Author",
+                "author": "New Author",
                 "description": "New Description",
                 "rating": 0
             }
