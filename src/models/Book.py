@@ -12,7 +12,7 @@ class BookRequest(BaseModel):
     published_date: int = Field(gt=1990, lt=2050)
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "title": "New Book",
                 "author": "New Author",
