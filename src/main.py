@@ -30,23 +30,22 @@ async def get_books_by_rating(rating: int):
 
 @app.get("/books/author")
 async def get_books_by_author(author: str):
-    books = [book for book in BOOKS if book.get("author").casefold() == author.casefold()]
+    books = [book for book in BOOKS if book.author.casefold() == author.casefold()]
     return books
 
 
 @app.get("/books/{book_title}")
 async def read_book(book_title: str):
-    print("By Title")
-    searched_book = [book for book in BOOKS if book['title'].casefold() == book_title.casefold()]
+    searched_book = [book for book in BOOKS if book.title.casefold() == book_title.casefold()]
     return searched_book
 
 
-@app.get("/books/{author}/{category}")
-async def get_book_by_author_and_category(author: str, category: str):
+@app.get("/books/{author}/{rating}")
+async def get_book_by_author_and_category(author: str, rating: int):
     books = []
     for book in BOOKS:
-        if (book.get('author').casefold() == author.casefold() and
-                book.get('category').casefold() == category.casefold()):
+        if (book.author.casefold() == author.casefold() and
+                book.rating == rating):
             books.append(book)
     return books
 
@@ -61,21 +60,22 @@ async def create_book(book_request: BookRequest):
 
 @app.put("/books/update_book/{book_title}")
 async def update_book(book_title: str, updated_book=Body()):
-    book_to_update = [book for book in BOOKS if book.get("title").casefold() == book_title.casefold()][0]
-    book_to_update['title'] = updated_book.get('title')
-    book_to_update['author'] = updated_book.get('author')
-    book_to_update['category'] = updated_book.get('category')
-    return {"message": f"{book_to_update.get('title')} updated successfully!"}
+    book_to_update = [book for book in BOOKS if book.title.casefold() == book_title.casefold()][0]
+    book_to_update.title = updated_book.get('title')
+    book_to_update.author = updated_book.get('author')
+    book_to_update.description = updated_book.get('description')
+    book_to_update.rating = updated_book.get('rating')
+    return {"message": f"{book_to_update.title} updated successfully!"}
 
 
 @app.delete("/books/delete_book/{book_title}")
 async def delete_book(book_title: str):
-    book_to_delete = [book for book in BOOKS if book.get("title").casefold() == book_title.casefold()][0]
+    book_to_delete = [book for book in BOOKS if book.title.casefold() == book_title.casefold()][0]
     BOOKS.remove(book_to_delete)
     return {"message": "Book deleted successfully!"}
 
 
 def generate_id(book):
-    id = 1 if len(BOOKS) == 0 else BOOKS[-1].id + 1
-    book.id = id
+    new_id = 1 if len(BOOKS) == 0 else BOOKS[-1].id + 1
+    book.id = new_id
     return book
