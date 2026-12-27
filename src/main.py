@@ -22,9 +22,9 @@ async def read_all_books():
     return BOOKS
 
 
-@app.get("/books/categories")
-async def get_books_by_category(category: str):
-    searched_books = [book for book in BOOKS if book.get("category").casefold() == category.casefold()]
+@app.get("/books/rating")
+async def get_books_by_rating(rating: int):
+    searched_books = [book for book in BOOKS if book.rating == rating]
     return searched_books
 
 
