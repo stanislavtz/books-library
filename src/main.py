@@ -34,6 +34,12 @@ async def get_books_by_author(author: str):
     return books
 
 
+@app.get("/books/{book_id}")
+async def get_book_by_id(book_id: int):
+    book = [book for book in BOOKS if book.id == book_id][0]
+    return book
+
+
 @app.get("/books/titles/{book_title}")
 async def read_book_by_title(book_title: str):
     searched_book = [book for book in BOOKS if book.title.casefold() == book_title.casefold()]
