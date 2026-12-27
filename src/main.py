@@ -54,8 +54,9 @@ async def get_book_by_author_and_category(author: str, category: str):
 @app.post("/books/create_book")
 async def create_book(book_request: BookRequest):
     new_book = Book(**book_request.model_dump())
-    BOOKS.append(new_book)
-    return {"message": f"{new_book.title} created successfully!"}
+    book_to_add = generate_id(new_book)
+    BOOKS.append(book_to_add)
+    return {"message": f"{book_to_add.title} created successfully!"}
 
 
 @app.put("/books/update_book/{book_title}")
@@ -74,3 +75,7 @@ async def delete_book(book_title: str):
     return {"message": "Book deleted successfully!"}
 
 
+def generate_id(book):
+    id = 1 if len(BOOKS) == 0 else BOOKS[-1].id + 1
+    book.id = id
+    return book
