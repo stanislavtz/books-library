@@ -69,11 +69,11 @@ async def update_book(book_id: int, book_request: BookRequest):
     return {"message": f"{book_to_update.title} updated successfully!"}
 
 
-@app.delete("/books/delete_book/{book_title}")
-async def delete_book(book_title: str):
-    book_to_delete = [book for book in BOOKS if book.title.casefold() == book_title.casefold()][0]
+@app.delete("/books/delete_book/{book_id}")
+async def delete_book(book_id: int):
+    book_to_delete = [book for book in BOOKS if book.id == book_id][0]
     BOOKS.remove(book_to_delete)
-    return {"message": "Book deleted successfully!"}
+    return {"message": f"{book_to_delete.title} deleted successfully!"}
 
 
 def generate_id(book):
